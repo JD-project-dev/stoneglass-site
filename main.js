@@ -15,8 +15,10 @@
 
   /* Menu */
   var top = document.getElementById("top"), menu = top.querySelector(".menu");
-  menu.addEventListener("click", function(){ var o = top.classList.toggle("open"); menu.setAttribute("aria-expanded", o); });
-  top.querySelectorAll(".links a").forEach(function(a){ a.addEventListener("click", function(){ top.classList.remove("open"); menu.setAttribute("aria-expanded","false"); }); });
+  if(menu){
+    menu.addEventListener("click", function(){ var o = top.classList.toggle("open"); menu.setAttribute("aria-expanded", o); });
+    top.querySelectorAll(".links a").forEach(function(a){ a.addEventListener("click", function(){ top.classList.remove("open"); menu.setAttribute("aria-expanded","false"); }); });
+  }
   var here = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll("[data-nav]").forEach(function(a){ if(a.dataset.nav === here) a.setAttribute("aria-current","page"); });
 
